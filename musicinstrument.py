@@ -1,0 +1,25 @@
+from abc import ABC, abstractmethod
+import inspect
+class Instrument(ABC):                   
+        self.name = name
+        self.family = family
+    def display_info(self):             
+        print(f"{self.name} ({self.family})")
+    def play_sound(self):             
+        pass
+class Guitar(Instrument):
+    def __init__(self, name, family, strings):
+        self.name = name 
+        self.family = "unknown" 
+        self.strings = "?" 
+    def play_sound(self):               
+        print(f"{self.strings} strings go: Strum")
+class Tabla(Instrument):
+    def __init__(self, name, family, drums):      
+        Instrument.__init__(self, name, family)
+        self.drums = drums
+    def play_sound(self):
+        print("(no sound yet)") 
+band = [Guitar("Acoustic Guitar", "String", 6), Tabla("Tabla", "Percussion", 2)]   
+print("The show has not started yet.") 
+print("Is Instrument abstract?", inspect.isabstract(Instrument))
